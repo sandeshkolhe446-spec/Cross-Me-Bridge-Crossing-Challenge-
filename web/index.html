@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross Me — Bridge Crossing Challenge (Queue + Stack)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">GAME 5 · DSA</span>
+        <h1>CROSS ME <small>Bridge Crossing Challenge</small></h1>
+      </div>
+      <div class="stats">
+        <div class="stat-pill">Score: <strong id="scoreVal">0</strong></div>
+        <div class="stat-pill bonus">Bonus: <strong id="bonusVal">0</strong></div>
+        <div class="stat-pill">Moves: <strong id="movesVal">0</strong></div>
+        <button id="btnDemo" class="btn btn-accent">Auto-Demo</button>
+        <button id="btnReset" class="btn btn-secondary">Reset</button>
+      </div>
+    </header>
+
+    <section class="bridge-stage">
+      <div class="health-row">
+        <span class="health-label">Bridge Health</span>
+        <div class="health-bar-bg">
+          <div id="healthBarFill" class="health-bar-fill" style="width: 100%;"></div>
+        </div>
+        <span id="healthText" class="health-text">100%</span>
+      </div>
+
+      <div class="scene">
+        <div class="bank left-bank">
+          <div class="bank-title">LEFT BANK (Waiting)</div>
+          <div id="leftBankVisual" class="bank-people"></div>
+        </div>
+
+        <div class="bridge-span">
+          <div id="bridgeStatusBanner" class="bridge-banner">Bridge Ready</div>
+          <div class="bridge-deck"></div>
+          <div class="water">~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~</div>
+        </div>
+
+        <div class="bank right-bank">
+          <div class="bank-title">RIGHT BANK (Crossed: <span id="crossedCount">0</span>)</div>
+          <div id="rightBankVisual" class="bank-people"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel ds-panel">
+        <h2>Data Structures (Live State)</h2>
+
+        <div class="ds-box">
+          <div class="ds-header">
+            <span>Waiting Queue (FIFO — Circular Array)</span>
+            <span class="ds-count">Size: <strong id="queueSize">7</strong></span>
+          </div>
+          <div id="queueVisual" class="ds-track"></div>
+        </div>
+
+        <div class="ds-box">
+          <div class="ds-header">
+            <span>Temporary Stack (LIFO — Linked List)</span>
+            <span class="ds-count">Size: <strong id="stackSize">0</strong></span>
+          </div>
+          <div id="stackVisual" class="ds-track stack-track"></div>
+        </div>
+
+        <div class="controls-grid">
+          <button id="btnCross" class="btn btn-primary">Cross Bridge<br><small>DEQUEUE → Cross</small></button>
+          <button id="btnPush" class="btn btn-warn">Push to Stack<br><small>DEQUEUE → PUSH</small></button>
+          <button id="btnPop" class="btn btn-info">Pop from Stack<br><small>POP → ENQUEUE Rear</small></button>
+          <button id="btnRear" class="btn btn-secondary">Move to Rear<br><small>DEQUEUE → ENQUEUE Rear</small></button>
+        </div>
+      </section>
+
+      <section class="panel crud-panel">
+        <h2>CRUD Operations (Waiting Queue)</h2>
+
+        <form id="crudForm" class="crud-form">
+          <div class="form-row">
+            <label>Person ID
+              <input type="number" id="inputId" min="1" placeholder="e.g. 8" required />
+            </label>
+            <label>Name
+              <input type="text" id="inputName" placeholder="e.g. Rohan" />
+            </label>
+            <label>Weight
+              <select id="inputWeight">
+                <option value="normal">Normal (5%)</option>
+                <option value="heavy">Heavy (50%)</option>
+              </select>
+            </label>
+          </div>
+          <div class="crud-buttons">
+            <button type="button" id="btnCreate" class="btn btn-primary">Create (Enqueue)</button>
+            <button type="button" id="btnRead" class="btn btn-secondary">Read (Find ID)</button>
+            <button type="button" id="btnUpdate" class="btn btn-info">Update (By ID)</button>
+            <button type="button" id="btnDelete" class="btn btn-danger">Delete (By ID)</button>
+          </div>
+        </form>
+
+        <div class="log-box">
+          <div class="ds-header">Operation Log</div>
+          <ul id="opLog" class="op-log"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalOverlay" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modalTitle">Victory!</h2>
+      <p id="modalBody"></p>
+      <button id="btnModalReset" class="btn btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
