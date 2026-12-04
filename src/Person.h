@@ -1,24 +1,20 @@
 #ifndef PERSON_H
 #define PERSON_H
 
-#include <string>
+#define MAX_NAME_LEN 50
 
-struct Person {
+typedef struct {
     int id;
-    std::string name;
-    bool isHeavy; // false = Normal (5% bridge damage), true = Heavy (50% bridge damage)
+    char name[MAX_NAME_LEN];
+    int isHeavy; /* 0 = Normal (5% bridge damage), 1 = Heavy (50% bridge damage) */
+} Person;
 
-    Person() : id(0), name(""), isHeavy(false) {}
-    Person(int id, const std::string& name, bool isHeavy)
-        : id(id), name(name), isHeavy(isHeavy) {}
+static inline int person_damage(const Person *p) {
+    return p->isHeavy ? 50 : 5;
+}
 
-    int damage() const {
-        return isHeavy ? 50 : 5;
-    }
+static inline const char *person_weight_label(const Person *p) {
+    return p->isHeavy ? "HEAVY (50%)" : "NORMAL (5%)";
+}
 
-    std::string weightLabel() const {
-        return isHeavy ? "HEAVY (50%)" : "NORMAL (5%)";
-    }
-};
-
-#endif // PERSON_H
+#endif /* PERSON_H */

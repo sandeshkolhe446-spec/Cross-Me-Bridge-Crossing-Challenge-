@@ -1,6 +1,6 @@
 # Game 5: Cross Me (Bridge Crossing Challenge)
 
-A menu-driven C++ console application implementing **Game 5: Cross Me (Bridge Crossing Challenge)** from the DSA Game Challenges, built with custom **Queue (FIFO)** and **Stack (LIFO)** data structures plus full **CRUD** operations.
+A menu-driven C console application implementing **Game 5: Cross Me (Bridge Crossing Challenge)** from the DSA Game Challenges, built with custom **Queue (FIFO)** and **Stack (LIFO)** data structures plus full **CRUD** operations.
 
 ## Data Structures Implemented
 - **Circular Array Queue (`ArrayQueue`)**: Stores people waiting on the left bank (FIFO: `enqueue`, `dequeue`, `peek`, `isEmpty`, `isFull`, plus CRUD helpers `findById`, `updateById`, `removeById`).
@@ -26,17 +26,17 @@ A menu-driven C++ console application implementing **Game 5: Cross Me (Bridge Cr
 9. **Auto-Demo Optimal Solution** (Step-by-step demonstration of the Queue + Stack strategy)
 10. **Reset Game** (Restore default 7 people)
 
-## Build & Run (Windows / g++)
+## Build & Run (Windows / gcc)
 
 ```powershell
 mkdir build -Force
-g++ -std=c++17 -Wall -Wextra -O2 -static src/main.cpp src/CrossMeGame.cpp -o build/cross_me.exe
+gcc -std=c11 -Wall -Wextra -O2 -static src/main.c src/CrossMeGame.c src/ArrayQueue.c src/LinkedStack.c -o build/cross_me.exe
 .\build\cross_me.exe
 ```
 
 ## Run Automated Tests
 
 ```powershell
-g++ -std=c++17 -Wall -Wextra -O2 -static tests/test_runner.cpp src/CrossMeGame.cpp -o build/test_runner.exe
+gcc -std=c11 -Wall -Wextra -O2 -static tests/test_runner.c src/CrossMeGame.c src/ArrayQueue.c src/LinkedStack.c -o build/test_runner.exe
 .\build\test_runner.exe
 ```

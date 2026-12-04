@@ -4,56 +4,39 @@
 #include "Person.h"
 #include "ArrayQueue.h"
 #include "LinkedStack.h"
-#include <string>
 
-class CrossMeGame {
-private:
-    static const int MAX_CROSSED = 50;
+#define MAX_CROSSED 50
 
-    ArrayQueue waitingQueue;       // Left bank (FIFO)
-    LinkedStack tempStack;         // Temporary storage (LIFO)
-    Person crossedPeople[MAX_CROSSED]; // Right bank (Array)
+typedef struct {
+    ArrayQueue waitingQueue;          /* Left bank (FIFO) */
+    LinkedStack tempStack;            /* Temporary storage (LIFO) */
+    Person crossedPeople[MAX_CROSSED]; /* Right bank (Array) */
     int crossedCount;
 
-    int bridgeHealth;              // Starts at 100 (%)
+    int bridgeHealth;                 /* Starts at 100 (%) */
     int score;
     int bonusPoints;
     int moves;
-    bool gameOver;
-    bool gameWon;
-    bool heavyHandledWithStack;
+    int gameOver;
+    int gameWon;
+    int heavyHandledWithStack;
+} CrossMeGame;
 
-    bool idExistsAnywhere(int id) const;
-    void checkWinCondition();
+void game_init(CrossMeGame *game);
+void game_destroy(CrossMeGame *game);
+void game_reset_default(CrossMeGame *game);
+void game_display_state(const CrossMeGame *game);
 
-public:
-    CrossMeGame();
+/* Core Game Operations (Queue + Stack) */
+int game_cross_bridge(CrossMeGame *game);
+int game_push_to_stack(CrossMeGame *game);
+int game_pop_from_stack_to_rear(CrossMeGame *game);
+int game_move_front_to_rear(CrossMeGame *game);
 
-    void resetDefault();
-    void displayState() const;
+/* CRUD Operations on Waiting Queue */
+int game_create_person(CrossMeGame *game, int id, const char *name, int isHeavy);
+int game_read_person(const CrossMeGame *game, int id);
+int game_update_person(CrossMeGame *game, int id, const char *newName, int newIsHeavy);
+int game_delete_person(CrossMeGame *game, int id);
 
-    // Core Game Operations (Queue + Stack)
-    bool crossBridge();          // Dequeue front -> cross bridge
-    bool pushToStack();          // Dequeue front -> push onto stack
-    bool popFromStackToRear();   // Pop top from stack -> enqueue at rear
-    bool moveFrontToRear();      // Dequeue front -> enqueue at rear
-
-    // CRUD Operations on Waiting Queue
-    bool createPerson(int id, const std::string& name, bool isHeavy);
-    bool readPerson(int id) const;
-    bool updatePerson(int id, const std::string& newName, bool newIsHeavy);
-    bool deletePerson(int id);
-
-    // Status Getters
-    int getBridgeHealth() const { return bridgeHealth; }
-    int getScore() const { return score; }
-    int getBonusPoints() const { return bonusPoints; }
-    int getMoves() const { return moves; }
-    int getQueueSize() const { return waitingQueue.size(); }
-    int getStackSize() const { return tempStack.size(); }
-    int getCrossedCount() const { return crossedCount; }
-    bool isGameOver() const { return gameOver; }
-    bool isGameWon() const { return gameWon; }
-};
-
-#endif // CROSS_ME_GAME_H
+#endif /* CROSS_ME_GAME_H */
